@@ -13,42 +13,36 @@
               <span class="ms-1">Dashboard</span>
             </a>
           </li>
-          {% comment %} <li>
-            <a href="{% url 'supplier_list' %}" class="nav-link px-0 align-middle">
+          <li>
+            <a href="/suppliers/list" class="nav-link px-0 align-middle">
               <i class="bi bi-truck fs-4"></i>
               <span class="ms-1">Fornecedores</span>
             </a>
           </li>
           <li>
-            <a href="{% url 'brand_list' %}" class="nav-link px-0 align-middle">
-              <i class="bi bi-shop fs-4"></i>
-              <span class="ms-1">Marcas</span>
-            </a>
-          </li>
-          <li>
-            <a href="{% url 'category_list' %}" class="nav-link px-0 align-middle">
+            <a href="/categories/list" class="nav-link px-0 align-middle">
               <i class="bi bi-tags fs-4"></i>
               <span class="ms-1">Categorias</span>
             </a>
           </li>
           <li>
-            <a href="{% url 'product_list' %}" class="nav-link px-0 align-middle">
+            <a href="/products/list" class="nav-link px-0 align-middle">
               <i class="bi bi-box-seam fs-4"></i>
               <span class="ms-1">Produtos</span>
             </a>
           </li>
           <li>
-            <a href="{% url 'inflow_list' %}" class="nav-link px-0 align-middle">
+            <a href="/inflows/list" class="nav-link px-0 align-middle">
               <i class="bi bi-arrow-down-left-square fs-4"></i>
               <span class="ms-1">Entradas</span>
             </a>
           </li>
           <li>
-            <a href="{% url 'outflow_list' %}" class="nav-link px-0 align-middle">
+            <a href="/outflows/list" class="nav-link px-0 align-middle">
               <i class="bi bi-arrow-up-right-square fs-4"></i>
               <span class="ms-1">Saídas</span>
             </a>
-          </li> {% endcomment %}
+          </li>
 
           <li class="nav-item justify-content-end align-items-end">
             {% if user.is_authenticated %}

@@ -5,7 +5,7 @@ from . import models, forms
 from . import metrics
 
 
-class OutflowListView(ListView):
+class OutflowListView(LoginRequiredMixin, PermissionRequiredMixin, ListView):
     model = models.OutFlow
     template_name = 'outflow_list.html'
     context_object_name = 'outflows'
@@ -29,7 +29,7 @@ class OutflowListView(ListView):
         return context
 
 
-class OutflowCreateView(CreateView):
+class OutflowCreateView(LoginRequiredMixin, PermissionRequiredMixin, CreateView):
     model = models.OutFlow
     template_name = 'outflow_create.html'
     form_class = forms.OutflowForm
@@ -37,7 +37,7 @@ class OutflowCreateView(CreateView):
     permission_required = 'outflows.add_outflow'
 
 
-class OutflowDetailView(DetailView):
+class OutflowDetailView(LoginRequiredMixin, PermissionRequiredMixin, DetailView):
     model = models.OutFlow
     template_name = 'outflow_detail.html'
     permission_required = 'outflows.view_outflow'

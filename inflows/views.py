@@ -4,7 +4,7 @@ from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMix
 from . import models, forms
 
 
-class InflowListView(ListView):
+class InflowListView(LoginRequiredMixin, PermissionRequiredMixin, ListView):
     model = models.InFlow
     template_name = 'inflow_list.html'
     context_object_name = 'inflows'
@@ -21,7 +21,7 @@ class InflowListView(ListView):
         return queryset
 
 
-class InflowCreateView(CreateView):
+class InflowCreateView(LoginRequiredMixin, PermissionRequiredMixin, CreateView):
     model = models.InFlow
     template_name = 'inflow_create.html'
     form_class = forms.InflowForm
@@ -29,7 +29,7 @@ class InflowCreateView(CreateView):
     permission_required = 'inflows.add_inflow'
 
 
-class InflowDetailView(DetailView):
+class InflowDetailView(LoginRequiredMixin, PermissionRequiredMixin,DetailView):
     model = models.InFlow
     template_name = 'inflow_detail.html'
     permission_required = 'inflows.view_inflow'
